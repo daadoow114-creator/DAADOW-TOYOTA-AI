@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAADOW TOYOTA AI</title>
+<style>
+body{font-family:Arial;background:#101827;color:white;text-align:center;padding:20px}
+h1{color:#00d4ff}
+input,button{padding:13px;margin:8px;border-radius:8px;border:0}
+button{background:#00a8cc;color:white;font-weight:bold}
+#result{background:#243449;padding:20px;margin-top:20px;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>DAADOW TOYOTA AI</h1>
+<h3>Toyota Diagnostic Assistant</h3>
+<p>Ku soo dhawoow baaritaanka ciladaha Toyota.</p>
+<input id="code" placeholder="Geli DTC code: P0500">
+<button onclick="diagnose()">BAAR CILADDA</button>
+<div id="result">Natiijada baaritaanka halkan ayay ka muuqanaysaa.</div>
+<script>
+function diagnose(){
+let c=document.getElementById("code").value.toUpperCase().trim();
+let faults={
+"P0500":"Vehicle Speed Sensor Malfunction – Cilad ku jirta nidaamka xawaaraha gaariga.",
+"P2463":"DPF Soot Accumulation – Danbas badan ayaa ku ururay DPF.",
+"P062D":"Fuel Injector Driver Performance – Cilad ku jirta xakamaynta injector-ka.",
+"P2118":"Throttle Actuator Current Range – Cilad ku jirta nidaamka throttle-ka.",
+"C1336":"Zero Point Calibration – Calibration-ka nidaamka ABS/VSC ayaa loo baahan karaa."
+};
+document.getElementById("result").innerText=
+faults[c] || "Koodhkan weli kuma jiro kaydka. Hubi gaariga iyo xogta ECU.";
+}
+</script>
+</body>
+</html>
