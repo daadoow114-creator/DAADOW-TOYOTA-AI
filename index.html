@@ -1,4 +1,68 @@
 
+<section id="diagnostics">
+  <h2>DAADOW TOYOTA AI</h2>
+  <p>Toyota Diagnostic System</p>
+
+  <div class="diagnostic-menu">
+    <button onclick="showDiag('Engine DTC')">Engine DTC</button>
+    <button onclick="showDiag('ABS / Brake')">ABS / Brake</button>
+    <button onclick="showDiag('Automatic Gearbox')">Automatic Gearbox</button>
+    <button onclick="showDiag('DPF / Turbo')">DPF / Turbo</button>
+    <button onclick="showDiag('ECU / Wiring Diagrams')">ECU / Wiring Diagrams</button>
+    <button onclick="showDiag('Injector / Fuel System')">Injector / Fuel System</button>
+  </div>
+
+  <div id="diag-result">
+    <h3>Ku soo dhowow DAADOW TOYOTA AI</h3>
+    <p>Dooro qaybta ciladda aad rabto.</p>
+  </div>
+</section>
+
+<style>
+#diagnostics {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+.diagnostic-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.diagnostic-menu button {
+  padding: 16px 8px;
+  background: #123b68;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+}
+#diag-result {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #999;
+  border-radius: 8px;
+}
+</style>
+
+<script>
+function showDiag(name) {
+  document.getElementById("diag-result").innerHTML =
+    "<h3>" + name + "</h3>" +
+    "<p>Geli koodhka ciladda Toyota.</p>" +
+    "<input id='fault-code' placeholder='Tusaale: P2463'>" +
+    "<button onclick='checkFault()'>Baadh ciladda</button>" +
+    "<p id='fault-result'></p>";
+}
+
+function checkFault() {
+  const code = document.getElementById("fault-code").value.trim().toUpperCase();
+  document.getElementById("fault-result").textContent =
+    code ? "Koodhka " + code + " waa la helay. Cilad-baaris faahfaahsan ayaa loo baahan yahay." :
+    "Fadlan geli koodhka ciladda.";
+}
+</script>
+
 <!DOCTYPE html>
 <html lang="so">
 <head>
