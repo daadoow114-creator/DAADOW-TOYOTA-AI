@@ -1,0 +1,44 @@
+{
+  "P0500": {
+    "en": "Vehicle Speed Sensor Malfunction",
+    "so": "Cilad ku timid dareemaha xawaaraha gaariga",
+    "causes": [
+      "Speed sensor faulty",
+      "Wiring damaged",
+      "ECU fault"
+    ],
+    "solutions": [
+      "Check speed sensor",
+      "Inspect wiring and connectors",
+      "Check ECU signals"
+    ]
+  },
+  "P0100": {
+    "en": "Mass Air Flow Circuit Malfunction",
+    "so": "Cilad ku timid wareegga MAF sensor-ka",
+    "causes": [
+      "MAF sensor faulty",
+      "Air leak",
+      "Wiring problem"
+    ],
+    "solutions": [
+      "Inspect MAF sensor",
+      "Check air intake",
+      "Test wiring"
+    ]
+  },
+  "P0115": {
+    "en": "Engine Coolant Temperature Circuit",
+    "so": "Cilad ku timid dareemaha heerkulka biyaha matoorka",
+    "causes": [
+      "ECT sensor faulty",
+      "Open or short circuit",
+      "Connector problem"
+    ],
+    "solutions": [
+      "Test ECT sensor",
+      "Inspect wiring",
+      "Check coolant temperature data"
+    ]
+  }
+}
