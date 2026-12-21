@@ -14,17 +14,13 @@
 * {box-sizing:border-box}
 body {
   margin:0;
-  padding:20px;
+  padding:16px;
   font-family:Arial,sans-serif;
   background:#101827;
   color:white;
 }
-header {
-  text-align:center;
-  padding:20px 5px;
-}
-h1 {color:#00d4ff}
-h2 {color:#00d4ff}
+header {text-align:center;padding:20px 5px}
+h1,h2 {color:#00d4ff}
 .menu {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -43,7 +39,7 @@ button:active {background:#00a8cc}
 .panel {
   background:#243449;
   padding:18px;
-  margin-top:20px;
+  margin-top:18px;
   border-radius:10px;
 }
 input {
@@ -55,8 +51,9 @@ input {
   font-size:16px;
 }
 #result {
-  white-space:pre-wrap;
-  line-height:1.6;
+  white-space:normal;
+  line-height:1.7;
+  overflow-wrap:anywhere;
 }
 footer {
   text-align:center;
@@ -64,6 +61,7 @@ footer {
   color:#aaa;
   font-size:13px;
 }
+.small {color:#b8c9dc;font-size:13px}
 </style>
 </head>
 
@@ -73,11 +71,11 @@ footer {
 <h1>DAADOW TOYOTA AI</h1>
 <h3>Khabiirka ciladaha Toyota</h3>
 <p>Toyota Diagnostic Assistant</p>
+<p>Af-Soomaali | English</p>
 </header>
 
 <section class="panel">
 <h2>Qaybaha baaritaanka</h2>
-
 <div class="menu">
 <button onclick="showDiag('Engine DTC')">Engine DTC</button>
 <button onclick="showDiag('ABS / Brake')">ABS / Brake</button>
@@ -90,67 +88,119 @@ footer {
 <div id="diag-result" class="panel">
 <h3>Ku soo dhowow DAADOW TOYOTA AI</h3>
 <p>Dooro qaybta ciladda aad rabto.</p>
+<p>Welcome to Toyota Diagnostic Assistant.</p>
 </div>
 </section>
 
 <section class="panel">
 <h2>Baadh DTC Code</h2>
-<input id="code" placeholder="Geli DTC code: P0500">
-<button onclick="diagnose()">BAAR CILADDA</button>
-<div id="result"></div>
+<p>Geli koodhka gaarigaaga / Enter fault code</p>
+<input id="code" placeholder="Tusaale: P0500" autocomplete="off">
+<button onclick="diagnose()">BAAR CILADDA / DIAGNOSE</button>
+<div id="result" aria-live="polite"></div>
 </section>
+
+<section class="panel">
+<h2>AI Diagnosis</h2>
+<p>Baaritaan faahfaahsan oo AI ah ayaa halkan laga heli doonaa marka API-ga la diyaariyo.</p>
+<p class="small">Detailed AI diagnosis will be available when the API is configured.</p>
+</section>
+
+<footer>
+DAADOW TOYOTA AI<br>
+Toyota Diagnostic Assistant<br>
+Somali and English
+</footer>
 
 <script>
 function showDiag(section) {
  const descriptions = {
- "Engine DTC":"Baaritaanka Engine ECU iyo DTC codes.",
- "ABS / Brake":"Baaritaanka ABS, Brake ECU iyo sensors.",
- "Automatic Gearbox":"Baaritaanka Gearbox, solenoids iyo transmission.",
- "DPF / Turbo":"Baaritaanka DPF, Turbo iyo exhaust system.",
- "ECU / Wiring Diagrams":"Baaritaanka ECU, wiring iyo korontada.",
+ "Engine DTC":"Baaritaanka Engine ECU iyo DTC codes. Engine control system diagnosis.",
+ "ABS / Brake":"Baaritaanka ABS, Brake ECU, wheel speed sensors iyo brake system.",
+ "Automatic Gearbox":"Baaritaanka Gearbox, solenoids iyo transmission system.",
+ "DPF / Turbo":"Baaritaanka DPF, Turbo, soot accumulation iyo exhaust system.",
+ "ECU / Wiring Diagrams":"Baaritaanka ECU, wiring, connectors iyo korontada gaariga.",
  "Injector / Fuel System":"Baaritaanka injectors, fuel pump iyo fuel pressure."
  };
- document.getElementById("diag-result").innerHTML =
- "<h3>"+section+"</h3><p>"+descriptions[section]+"</p>";
+
+ const box = document.getElementById("diag-result");
+ box.textContent = "";
+
+ const heading = document.createElement("h3");
+ heading.textContent = section;
+
+ const paragraph = document.createElement("p");
+ paragraph.textContent = descriptions[section];
+
+ box.appendChild(heading);
+ box.appendChild(paragraph);
 }
 
-function diagnose() 
-async function diagnose() {
-  const code = document.getElementById("code").value.trim().toUpperCase();
-  const result = document.getElementById("result");
+function diagnose() {
+ const code = document.getElementById("code").value.trim().toUpperCase();
+ const result = document.getElementById("result");
 
-  if (!code) {
-    result.textContent = "Fadlan geli DTC code.";
-    return;
-  }
+ result.textContent = "";
 
-  try {
-    const response = await fetch("./dtc.json");
-    if (!response.ok) throw new Error("Database lama helin");
+ if (!code) {
+   result.textContent = "Fadlan geli DTC code / Enter a DTC code.";
+   return;
+ }
 
-    const faults = await response.json();
-    const fault = faults[code];
+ result.textContent = "Waa la baarayaa... / Searching...";
 
-    if (!fault) {
-      result.textContent = "Koodhkan weli kuma jiro kaydka. AI Diagnosis ayaa loo baahan karaa.";
-      return;
-    }
+ fetch("./dtc.json")
+ .then(response => {
+   if (!response.ok) throw new Error("Database lama helin");
+   return response.json();
+ })
+ .then(faults => {
+   const fault = faults[code];
+   result.textContent = "";
 
-    result.innerHTML = `
-      <h3>${code}</h3>
-      <p><b>Somali:</b> ${fault.so}</p>
-      <p><b>English:</b> ${fault.en}</p>
-      <h4>Sababaha / Causes</h4>
-      <ul>${fault.causes.map(x => `<li>${x}</li>`).join("")}</ul>
-      <h4>Xalka / Solutions</h4>
-      <ul>${fault.solutions.map(x => `<li>${x}</li>`).join("")}</ul>
-    `;
-  } catch (error) {
-    result.textContent = "DTC Database lama akhrin karo. Hubi dtc.json.";
-  }
+   if (!fault) {
+     result.textContent = "Koodhkan kuma jiro kaydka hadda. / Code not found in local database.";
+     return;
+   }
+
+   const heading = document.createElement("h3");
+   heading.textContent = code;
+   result.appendChild(heading);
+
+   function addText(title, value) {
+     const p = document.createElement("p");
+     const strong = document.createElement("b");
+     strong.textContent = title + ": ";
+     p.appendChild(strong);
+     p.appendChild(document.createTextNode(value || "Not available"));
+     result.appendChild(p);
+   }
+
+   addText("Af-Soomaali", fault.so);
+   addText("English", fault.en);
+
+   function addList(title, items) {
+     const h = document.createElement("h4");
+     h.textContent = title;
+     result.appendChild(h);
+
+     const ul = document.createElement("ul");
+     (Array.isArray(items) ? items : []).forEach(item => {
+       const li = document.createElement("li");
+       li.textContent = item;
+       ul.appendChild(li);
+     });
+     result.appendChild(ul);
+   }
+
+   addList("Sababaha / Causes", fault.causes);
+   addList("Xalka / Solutions", fault.solutions);
+ })
+ .catch(error => {
+   result.textContent = "DTC Database lama akhrin karo. Hubi dtc.json.";
+ });
 }
-
-</footer>
+</script>
 
 </body>
 </html>
