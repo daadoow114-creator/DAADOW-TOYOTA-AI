@@ -1,102 +1,140 @@
 
-<section id="diagnostics">
-  <h2>DAADOW TOYOTA AI</h2>
-  <p>Toyota Diagnostic System</p>
-
-  <div class="diagnostic-menu">
-    <button onclick="showDiag('Engine DTC')">Engine DTC</button>
-    <button onclick="showDiag('ABS / Brake')">ABS / Brake</button>
-    <button onclick="showDiag('Automatic Gearbox')">Automatic Gearbox</button>
-    <button onclick="showDiag('DPF / Turbo')">DPF / Turbo</button>
-    <button onclick="showDiag('ECU / Wiring Diagrams')">ECU / Wiring Diagrams</button>
-    <button onclick="showDiag('Injector / Fuel System')">Injector / Fuel System</button>
-  </div>
-
-  <div id="diag-result">
-    <h3>Ku soo dhowow DAADOW TOYOTA AI</h3>
-    <p>Dooro qaybta ciladda aad rabto.</p>
-  </div>
-</section>
-
-<style>
-#diagnostics {
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-.diagnostic-menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.diagnostic-menu button {
-  padding: 16px 8px;
-  background: #123b68;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  font-size: 15px;
-}
-#diag-result {
-  margin-top: 20px;
-  padding: 15px;
-  border: 1px solid #999;
-  border-radius: 8px;
-}
-</style>
-
-<script>
-function showDiag(name) {
-  document.getElementById("diag-result").innerHTML =
-    "<h3>" + name + "</h3>" +
-    "<p>Geli koodhka ciladda Toyota.</p>" +
-    "<input id='fault-code' placeholder='Tusaale: P2463'>" +
-    "<button onclick='checkFault()'>Baadh ciladda</button>" +
-    "<p id='fault-result'></p>";
-}
-
-function checkFault() {
-  const code = document.getElementById("fault-code").value.trim().toUpperCase();
-  document.getElementById("fault-result").textContent =
-    code ? "Koodhka " + code + " waa la helay. Cilad-baaris faahfaahsan ayaa loo baahan yahay." :
-    "Fadlan geli koodhka ciladda.";
-}
-</script>
 
 <!DOCTYPE html>
 <html lang="so">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#003B70">
+<meta name="description" content="DAADOW TOYOTA AI - Toyota Diagnostic Assistant">
+<link rel="manifest" href="./manifest.json">
 <title>DAADOW TOYOTA AI</title>
+
 <style>
-body{font-family:Arial;background:#101827;color:white;text-align:center;padding:20px}
-h1{color:#00d4ff}
-input,button{padding:13px;margin:8px;border-radius:8px;border:0}
-button{background:#00a8cc;color:white;font-weight:bold}
-#result{background:#243449;padding:20px;margin-top:20px;border-radius:10px}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#101827;
+  color:white;
+}
+header {
+  text-align:center;
+  padding:20px 5px;
+}
+h1 {color:#00d4ff}
+h2 {color:#00d4ff}
+.menu {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+button {
+  padding:14px 8px;
+  border:0;
+  border-radius:9px;
+  background:#007da5;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:active {background:#00a8cc}
+.panel {
+  background:#243449;
+  padding:18px;
+  margin-top:20px;
+  border-radius:10px;
+}
+input {
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:8px;
+  border:0;
+  font-size:16px;
+}
+#result {
+  white-space:pre-wrap;
+  line-height:1.6;
+}
+footer {
+  text-align:center;
+  margin-top:30px;
+  color:#aaa;
+  font-size:13px;
+}
 </style>
-</head><link rel="manifest" href="./manifest.json"></head><link rel="manifest" href="./manifest.json">
+</head>
+
 <body>
+
+<header>
 <h1>DAADOW TOYOTA AI</h1>
-<h3>Toyota Diagnostic Assistant</h3>
-<p>Ku soo dhawoow baaritaanka ciladaha Toyota.</p>
+<h3>Khabiirka ciladaha Toyota</h3>
+<p>Toyota Diagnostic Assistant</p>
+</header>
+
+<section class="panel">
+<h2>Qaybaha baaritaanka</h2>
+
+<div class="menu">
+<button onclick="showDiag('Engine DTC')">Engine DTC</button>
+<button onclick="showDiag('ABS / Brake')">ABS / Brake</button>
+<button onclick="showDiag('Automatic Gearbox')">Automatic Gearbox</button>
+<button onclick="showDiag('DPF / Turbo')">DPF / Turbo</button>
+<button onclick="showDiag('ECU / Wiring Diagrams')">ECU / Wiring</button>
+<button onclick="showDiag('Injector / Fuel System')">Injector / Fuel</button>
+</div>
+
+<div id="diag-result" class="panel">
+<h3>Ku soo dhowow DAADOW TOYOTA AI</h3>
+<p>Dooro qaybta ciladda aad rabto.</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>Baadh DTC Code</h2>
 <input id="code" placeholder="Geli DTC code: P0500">
 <button onclick="diagnose()">BAAR CILADDA</button>
-<div id="result">Natiijada baaritaanka halkan ayay ka muuqanaysaa.</div>
+<div id="result"></div>
+</section>
+
 <script>
-function diagnose(){
-let c=document.getElementById("code").value.toUpperCase().trim();
-let faults={
-"P0500":"Vehicle Speed Sensor Malfunction – Cilad ku jirta nidaamka xawaaraha gaariga.",
-"P2463":"DPF Soot Accumulation – Danbas badan ayaa ku ururay DPF.",
-"P062D":"Fuel Injector Driver Performance – Cilad ku jirta xakamaynta injector-ka.",
-"P2118":"Throttle Actuator Current Range – Cilad ku jirta nidaamka throttle-ka.",
-"C1336":"Zero Point Calibration – Calibration-ka nidaamka ABS/VSC ayaa loo baahan karaa."
-};
-document.getElementById("result").innerText=
-faults[c] || "Koodhkan weli kuma jiro kaydka. Hubi gaariga iyo xogta ECU.";
+function showDiag(section) {
+ const descriptions = {
+ "Engine DTC":"Baaritaanka Engine ECU iyo DTC codes.",
+ "ABS / Brake":"Baaritaanka ABS, Brake ECU iyo sensors.",
+ "Automatic Gearbox":"Baaritaanka Gearbox, solenoids iyo transmission.",
+ "DPF / Turbo":"Baaritaanka DPF, Turbo iyo exhaust system.",
+ "ECU / Wiring Diagrams":"Baaritaanka ECU, wiring iyo korontada.",
+ "Injector / Fuel System":"Baaritaanka injectors, fuel pump iyo fuel pressure."
+ };
+ document.getElementById("diag-result").innerHTML =
+ "<h3>"+section+"</h3><p>"+descriptions[section]+"</p>";
+}
+
+function diagnose() {
+ const code = document.getElementById("code").value.trim().toUpperCase();
+
+ const faults = {
+ "P0500":"Vehicle Speed Sensor Malfunction. Hubi speed sensor, wiring iyo signal-ka ECM.",
+ "P2463":"DPF Soot Accumulation. Hubi DPF soot level, differential pressure sensor iyo regeneration.",
+ "P062D":"Fuel Injector Driver Performance. Hubi injector circuit, wiring iyo ECM driver.",
+ "P2118":"Throttle Actuator Current Range. Hubi throttle body, korontada iyo wiring.",
+ "C1336":"Zero Point Calibration. Hubi yaw rate sensor iyo calibration-ka ABS."
+ };
+
+ document.getElementById("result").textContent =
+ code ? (faults[code] || "Koodhkan weli kuma jiro kaydka. Waxaa loo baahan yahay baaritaan dheeraad ah.") :
+ "Fadlan geli DTC code.";
 }
 </script>
+
+<footer>
+DAADOW TOYOTA AI<br>
+Toyota Diagnostic Assistant
+</footer>
+
 </body>
 </html>
