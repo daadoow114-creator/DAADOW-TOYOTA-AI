@@ -114,26 +114,42 @@ function showDiag(section) {
  "<h3>"+section+"</h3><p>"+descriptions[section]+"</p>";
 }
 
-function diagnose() {
- const code = document.getElementById("code").value.trim().toUpperCase();
+function diagnose() 
+async function diagnose() {
+  const code = document.getElementById("code").value.trim().toUpperCase();
+  const result = document.getElementById("result");
 
- const faults = {
- "P0500":"Vehicle Speed Sensor Malfunction. Hubi speed sensor, wiring iyo signal-ka ECM.",
- "P2463":"DPF Soot Accumulation. Hubi DPF soot level, differential pressure sensor iyo regeneration.",
- "P062D":"Fuel Injector Driver Performance. Hubi injector circuit, wiring iyo ECM driver.",
- "P2118":"Throttle Actuator Current Range. Hubi throttle body, korontada iyo wiring.",
- "C1336":"Zero Point Calibration. Hubi yaw rate sensor iyo calibration-ka ABS."
- };
+  if (!code) {
+    result.textContent = "Fadlan geli DTC code.";
+    return;
+  }
 
- document.getElementById("result").textContent =
- code ? (faults[code] || "Koodhkan weli kuma jiro kaydka. Waxaa loo baahan yahay baaritaan dheeraad ah.") :
- "Fadlan geli DTC code.";
+  try {
+    const response = await fetch("./dtc.json");
+    if (!response.ok) throw new Error("Database lama helin");
+
+    const faults = await response.json();
+    const fault = faults[code];
+
+    if (!fault) {
+      result.textContent = "Koodhkan weli kuma jiro kaydka. AI Diagnosis ayaa loo baahan karaa.";
+      return;
+    }
+
+    result.innerHTML = `
+      <h3>${code}</h3>
+      <p><b>Somali:</b> ${fault.so}</p>
+      <p><b>English:</b> ${fault.en}</p>
+      <h4>Sababaha / Causes</h4>
+      <ul>${fault.causes.map(x => `<li>${x}</li>`).join("")}</ul>
+      <h4>Xalka / Solutions</h4>
+      <ul>${fault.solutions.map(x => `<li>${x}</li>`).join("")}</ul>
+    `;
+  } catch (error) {
+    result.textContent = "DTC Database lama akhrin karo. Hubi dtc.json.";
+  }
 }
-</script>
 
-<footer>
-DAADOW TOYOTA AI<br>
-Toyota Diagnostic Assistant
 </footer>
 
 </body>
